@@ -3,11 +3,13 @@ import { NavLink, useNavigate } from "react-router-dom";
 import Contexto from "../context/Contexto";
 import { useContext } from "react";
 import Swal from "sweetalert2";
+import { demoUsuario, isDemoMode } from "../demo";
 const apiUrl = (import.meta.env.VITE_API_URL || "http://localhost:3000/api").replace(/\/+$/, "");
 const Login = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
     const { login } = useContext(Contexto);
     const navegacion = useNavigate();
+    const demoMode = isDemoMode();
     const validacion = {
         email: {
             validate: (value) => {
@@ -45,8 +47,21 @@ const Login = () => {
             });
         }
     }
+    const entrarComoInvitado = () => {
+        login(demoUsuario);
+        navegacion("/");
+    }
     return (
         <main className="login-page">
+            {demoMode ? (
+                <section className="login-form" aria-labelledby="demo-login-title">
+                    <h1 className="login-title" id="demo-login-title">Modo demostración</h1>
+                    <p>Entra como visitante para probar la biblioteca. Los cambios se guardan solo en este navegador.</p>
+                    <button type="button" className="login-button login-button-primary" onClick={entrarComoInvitado}>
+                        Entrar como visitante
+                    </button>
+                </section>
+            ) : (
             <form onSubmit={handleSubmit(onSubmit)} className="login-form" noValidate>
                 <h1 className="login-title">Iniciar sesión</h1>
 
@@ -84,6 +99,7 @@ const Login = () => {
                     Crear cuenta
                 </NavLink>
             </form>
+            )}
         </main>
     )
 }

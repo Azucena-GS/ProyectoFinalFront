@@ -2,6 +2,7 @@ import { useContext, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Swal from "sweetalert2";
 import Contexto from "../context/Contexto";
+import { isDemoMode, requestDemoApi } from "../demo";
 
 const apiLibrosUrl = `${(import.meta.env.VITE_API_URL || "http://localhost:3000/api").replace(/\/+$/, "")}/libros`;
 const initialForm = { titulo: "", autor: "", genero: "", anio_publicacion: "" };
@@ -35,6 +36,8 @@ function validarLibro(libro) {
 }
 
 async function requestApi(path = "", options = {}) {
+    if (isDemoMode()) return requestDemoApi(path, options);
+
     const token = localStorage.getItem("token");
     const headers = {
         ...(options.headers || {}),

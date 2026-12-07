@@ -6,5 +6,6 @@ export default defineConfig({
   base: '/ProyectoFinalFront/',
   build: {
     outDir: '../docs',
+    emptyOutDir: false,
   },
 });

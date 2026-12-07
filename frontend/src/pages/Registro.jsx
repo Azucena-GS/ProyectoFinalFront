@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { NavLink, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import { isDemoMode } from "../demo";
 
 const passwordRequirements = [
   { label: "más de 6 caracteres", isMet: (value) => value.length > 6 },
@@ -16,6 +17,10 @@ export default function Registro() {
 
   const onSubmit = async (data) => {
     try {
+      if (isDemoMode()) {
+        throw new Error("El registro real requiere una API. Usa el acceso de demostración desde Iniciar sesión.");
+      }
+
       const response = await fetch(`${apiUrl}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
