@@ -43,7 +43,7 @@ export default function Registro() {
         icon: "success",
         title: "Cuenta creada",
         text: isDemoMode()
-          ? "Tu cuenta quedó guardada en este navegador. Ya puedes iniciar sesión."
+          ? "Tu registro fue exitoso. Ahora puedes iniciar sesión."
           : "Tu registro fue exitoso. Ahora puedes iniciar sesión."
       });
       navigate("/login");
