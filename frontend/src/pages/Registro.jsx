@@ -41,10 +41,7 @@ export default function Registro() {
 
       await Swal.fire({
         icon: "success",
-        title: "Cuenta creada",
-        text: isDemoMode()
-          ? "Tu registro fue exitoso. Ahora puedes iniciar sesión."
-          : "Tu registro fue exitoso. Ahora puedes iniciar sesión."
+        title: "Cuenta creada"
       });
       navigate("/login");
     } catch (error) {
