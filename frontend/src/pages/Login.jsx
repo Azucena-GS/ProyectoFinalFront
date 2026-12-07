@@ -55,11 +55,6 @@ const Login = () => {
         <main className="login-page">
             <form onSubmit={handleSubmit(onSubmit)} className="login-form" noValidate>
                 <h1 className="login-title">Iniciar sesión</h1>
-                {demoMode && (
-                    <p className="register-hint" role="note">
-                        Cuenta de demostración: se guarda solo en este navegador. No uses una contraseña de otros sitios.
-                    </p>
-                )}
 
                 <div className="login-field">
                     <label htmlFor="email">Correo electrónico</label>

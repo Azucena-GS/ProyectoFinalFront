@@ -62,11 +62,6 @@ export default function Registro() {
         <div className="col-md-7">
           <div className="card p-4">
             <h2 className="mb-4 text-center">Crear cuenta</h2>
-            {isDemoMode() && (
-              <p className="register-hint" role="note">
-                Cuenta de demostración: se guarda solo en este navegador. No uses una contraseña de otros sitios.
-              </p>
-            )}
 
             <form noValidate onSubmit={handleSubmit(onSubmit)}>
               <div className="row g-3">
