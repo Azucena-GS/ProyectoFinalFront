@@ -9,7 +9,7 @@ import RutasPublicas from './routes/RutasPublicas';
 
 const App = () => {
   return (
-    <BrowserRouter basename="/PROYECTO-REACT-JS-UNIDAD-4">
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path='/' element={<RutasPrivadas><Home/></RutasPrivadas>}/>
         <Route path='/login' element={<RutasPublicas><Login/></RutasPublicas>}/>

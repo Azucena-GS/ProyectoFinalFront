@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: '/PROYECTO-REACT-JS-UNIDAD-4/',
+  base: '/ProyectoFinalFront/',
   build: {
     outDir: '../docs',
   },
