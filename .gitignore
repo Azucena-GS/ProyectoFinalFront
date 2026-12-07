@@ -11,6 +11,15 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
+backend/node-api/*.sqlite
+backend/node-api/*.sqlite-shm
+backend/node-api/*.sqlite-wal
+backend/node-api/data/*.sqlite
+backend/node-api/data/*.sqlite-shm
+backend/node-api/data/*.sqlite-wal
 
 # Editor directories and files
 .vscode/*

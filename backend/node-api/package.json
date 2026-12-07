@@ -1,0 +1,17 @@
+{
+  "name": "proyecto2-backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env index.js",
+    "start": "node --env-file-if-exists=.env index.js",
+    "test": "node --test app.test.js libros.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
