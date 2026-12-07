@@ -2,12 +2,20 @@ import Contexto from "./Contexto";
 import { useReducer } from "react";
 import MiReducer from "./MiReducer";
 import type from "./type";
+import { isDemoMode } from "../demo";
 
 const inicio = () =>{
-    const user = localStorage.getItem("usuario");
+    const storedUser = localStorage.getItem("usuario");
+    const usuario = storedUser ? JSON.parse(storedUser) : null;
+    if (isDemoMode() && usuario?.token === "demo-github-pages") {
+        localStorage.removeItem("usuario");
+        localStorage.removeItem("token");
+        return { logged: false, usuario: null, token: null };
+    }
+
     return {
-        logged:!!user,
-        usuario:user ? JSON.parse(user) : null,
+        logged:!!usuario,
+        usuario,
         token:localStorage.getItem("token")
     }
 }

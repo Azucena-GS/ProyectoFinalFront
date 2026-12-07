@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { NavLink, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
-import { isDemoMode } from "../demo";
+import { isDemoMode, registerDemoUser } from "../demo";
 
 const passwordRequirements = [
   { label: "más de 6 caracteres", isMet: (value) => value.length > 6 },
@@ -18,26 +18,33 @@ export default function Registro() {
   const onSubmit = async (data) => {
     try {
       if (isDemoMode()) {
-        throw new Error("El registro real requiere una API. Usa el acceso de demostración desde Iniciar sesión.");
-      }
-
-      const response = await fetch(`${apiUrl}/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nombre: data.nombre.trim(),
-          apellido: data.apellido.trim(),
-          email: data.email.trim(),
+        await registerDemoUser({
+          nombre: data.nombre,
+          apellido: data.apellido,
+          email: data.email,
           password: data.password
-        })
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message || "No se pudo crear la cuenta.");
+        });
+      } else {
+        const response = await fetch(`${apiUrl}/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nombre: data.nombre.trim(),
+            apellido: data.apellido.trim(),
+            email: data.email.trim(),
+            password: data.password
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "No se pudo crear la cuenta.");
+      }
 
       await Swal.fire({
         icon: "success",
         title: "Cuenta creada",
-        text: "Tu registro fue exitoso. Ahora puedes iniciar sesión."
+        text: isDemoMode()
+          ? "Tu cuenta quedó guardada en este navegador. Ya puedes iniciar sesión."
+          : "Tu registro fue exitoso. Ahora puedes iniciar sesión."
       });
       navigate("/login");
     } catch (error) {
@@ -55,6 +62,11 @@ export default function Registro() {
         <div className="col-md-7">
           <div className="card p-4">
             <h2 className="mb-4 text-center">Crear cuenta</h2>
+            {isDemoMode() && (
+              <p className="register-hint" role="note">
+                Cuenta de demostración: se guarda solo en este navegador. No uses una contraseña de otros sitios.
+              </p>
+            )}
 
             <form noValidate onSubmit={handleSubmit(onSubmit)}>
               <div className="row g-3">
